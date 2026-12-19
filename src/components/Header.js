@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import useOnlineStatus from "../utils/useOnlineStatus";
 
 const Header = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const onlineStatus = useOnlineStatus();
 
   return (
     <div className="flex items-center justify-between px-6 py-4 bg-white shadow-md sticky top-0 z-50">
@@ -19,6 +21,21 @@ const Header = () => {
       <div className="flex items-center gap-8 ml-auto">
         <nav>
           <ul className="flex items-center gap-8">
+            <li
+              aria-live="polite"
+              className={`flex items-center gap-2 px-3 py-1 rounded-full text-sm font-semibold ${
+                onlineStatus
+                  ? "bg-green-100 text-green-700"
+                  : "bg-red-100 text-red-700"
+              }`}
+            >
+              <span
+                className={`h-2.5 w-2.5 rounded-full ${
+                  onlineStatus ? "bg-green-500" : "bg-red-500"
+                }`}
+              />
+              {onlineStatus ? "Online" : "Offline"}
+            </li>
             <li>
               <Link
                 to="/"

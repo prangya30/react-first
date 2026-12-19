@@ -1,6 +1,3 @@
-import { Card } from "./Cards";
-import { SearchBar } from "./SearchBar";
-import {resList} from "../utils/mockData";
 import { useEffect, useState } from "react";
 import Shimmer from "./Shimmer";
 import { Link } from "react-router-dom";
