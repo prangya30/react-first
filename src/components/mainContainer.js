@@ -1,10 +1,11 @@
 import Shimmer from "./Shimmer";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Card } from "./Cards";
+import { Card, withPromotedLabel } from "./Cards";
 import useRestaurantList from "../utils/useRestaurantList";
 const MainContainer = () => {
    const [searchTerm, setSearchTerm] = useState("");
+   const CardPromoted = withPromotedLabel(Card);
     const { listOfRestaurant, filteredRestaurant, handleSearch } = useRestaurantList();
     return listOfRestaurant.length === 0? ( <Shimmer/> ) : (
       <div>
@@ -27,7 +28,11 @@ const MainContainer = () => {
         <div className="flex flex-wrap gap-4 ml-2 mt-4">
             { filteredRestaurant.map(restaurant => (
                 <Link key={restaurant.info.id}  to={ "/restaurants/" + restaurant.info.id }>
-                 <Card resData={restaurant.info} />
+                  { restaurant.info.promoted ? (
+                    <CardPromoted  resData={restaurant.info} />
+                    ) : 
+                    <Card resData={restaurant.info} />
+                  }
                 </Link>
             ))}
         </div>

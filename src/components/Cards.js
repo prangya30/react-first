@@ -43,3 +43,20 @@ export const Card = ({ resData }) => {
         </div>
     );
 }
+
+// Higher Order Component
+
+// input - RestaurantCard =>> RestaurantCardPromoted
+
+export const withPromotedLabel = (CardComponent) => {
+    return (props) => {
+        return (  
+            <div className="relative">
+                <CardComponent {...props} />
+                <span className="absolute top-2 right-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">
+                    Promoted
+                </span>
+            </div>
+        );
+    }
+}
