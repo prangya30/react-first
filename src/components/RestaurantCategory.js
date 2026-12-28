@@ -1,8 +1,6 @@
-import { useState } from "react";
 import ItemList from "./ItemList";
 
-const RestaurantCategory = ({ data }) => {
-  const [showItems, setShowItems] = useState(true);
+const RestaurantCategory = ({ data, showItems, setShowIndex }) => {
   const itemCards = data?.itemCards || [];
 
   return (
@@ -10,7 +8,7 @@ const RestaurantCategory = ({ data }) => {
       {/* Category Header */}
       <div
         className="flex justify-between items-center cursor-pointer"
-        onClick={() => setShowItems((prev) => !prev)}
+        onClick={setShowIndex}
       >
         <span className="font-bold text-lg text-gray-900">
           {data?.title} ({itemCards.length})
